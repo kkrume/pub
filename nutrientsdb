@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<?var lang = (currentLang || 'EN').toUpperCase(); ?>
+<html lang="<?= lang.toLowerCase() ?>">
+<head>
+  <meta charset="UTF-8">
+  <title id="pageTitle">NutrientsDB - Complete Nutrition Database</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  
+  <!-- SEO Hreflang Tags (За пребарувачи како Google) -->
+  <? var baseUrl = ScriptApp.getService().getUrl(); ?>
+  <link rel="alternate" hreflang="en" href="<?= baseUrl ?>?lang=EN" />
+  <link rel="alternate" hreflang="mk" href="<?= baseUrl ?>?lang=MK" />
+  <link rel="alternate" hreflang="sq" href="<?= baseUrl ?>?lang=SQ" />
+  <link rel="alternate" hreflang="de" href="<?= baseUrl ?>?lang=DE" />
+  <link rel="alternate" hreflang="fr" href="<?= baseUrl ?>?lang=FR" />
+  <link rel="alternate" hreflang="es" href="<?= baseUrl ?>?lang=ES" />
+  <link rel="alternate" hreflang="it" href="<?= baseUrl ?>?lang=IT" />
+  <link rel="alternate" hreflang="bg" href="<?= baseUrl ?>?lang=BG" />
+  <link rel="alternate" hreflang="sr" href="<?= baseUrl ?>?lang=SR" />
+  <link rel="alternate" hreflang="hr" href="<?= baseUrl ?>?lang=HR" />
+  <link rel="alternate" hreflang="tr" href="<?= baseUrl ?>?lang=TR" />
+  <link rel="alternate" hreflang="el" href="<?= baseUrl ?>?lang=EL" />
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+  <!-- Header / Navigation -->
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-4">
+      <div class="flex items-center space-x-2">
+        <i class="fa-solid fa-leaf text-green-600 text-2xl"></i>
+        <span class="text-xl font-bold tracking-tight text-gray-900">Nutrients<span class="text-green-600">DB</span>.com</span>
+      </div>
+
+      <nav class="hidden md:flex space-x-6 text-sm font-medium text-gray-600">
+        <a href="#search" id="navSearch" class="hover:text-green-600 transition">Search</a>
+        <a href="#features" id="navFeatures" class="hover:text-green-600 transition">Features</a>
+        <a href="#api" id="navApi" class="hover:text-green-600 transition">API Docs</a>
+      </nav>
+
+      <a href="#contact" id="navContactBtn" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition text-sm font-semibold">Contact</a>
+    </div>
+
+    <!-- SEO Direct Language Links Bar (Под Хедерот во една линија со 2 големи букви) -->
+    <div class="bg-gray-100 py-2 border-t border-gray-200 text-xs font-semibold tracking-wider text-gray-600">
+      <div class="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-end gap-x-2 gap-y-1">
+        <a href="<?= baseUrl ?>?lang=EN" class="hover:text-green-600 transition uppercase <?= lang === 'EN' ? 'text-green-600 font-bold underline' : '' ?>">EN</a>
+        <span class="text-gray-300">/</span>
+        <a href="<?= baseUrl ?>?lang=MK" class="hover:text-green-600 transition uppercase <?= lang === 'MK' ? 'text-green-600 font-bold underline' : '' ?>">MK</a>
+        <span class="text-gray-300">/</span>
+        <a href="<?= baseUrl ?>?lang=SQ" class="hover:text-green-600 transition uppercase <?= lang === 'SQ' ? 'text-green-600 font-bold underline' : '' ?>">SQ</a>
+        <span class="text-gray-300">/</span>
+        <a href="<?= baseUrl ?>?lang=DE" class="hover:text-green-600 transition uppercase <?= lang === 'DE' ? 'text-green-600 font-bold underline' : '' ?>">DE</a>
+        <span class="text-gray-300">/</span>
+        <a href="<?= baseUrl ?>?lang=FR" class="hover:text-green-600 transition uppercase <?= lang === 'FR' ? 'text-green-600 font-bold underline' : '' ?>">FR</a>
+        <span class="text-gray-300">/</span>
+        <a href="<?= baseUrl ?>?lang=ES" class="hover:text-green-600 transition uppercase <?= lang === 'ES' ? 'text-green-600 font-bold underline' : '' ?>">ES</a>
+        <span class="text-gray-300">/</span>
+        <a href="<?= baseUrl ?>?lang=IT" class="hover:text-green-600 transition uppercase <?= lang === 'IT' ? 'text-green-600 font-bold underline' : '' ?>">IT</a>
+        <span class="text-gray-300">/</span>
+        <a href="<?= baseUrl ?>?lang=BG" class="hover:text-green-600 transition uppercase <?= lang === 'BG' ? 'text-green-600 font-bold underline' : '' ?>">BG</a>
+        <span class="text-gray-300">/</span>
+        <a href="<?= baseUrl ?>?lang=SR" class="hover:text-green-600 transition uppercase <?= lang === 'SR' ? 'text-green-600 font-bold underline' : '' ?>">SR</a>
+        <span class="text-gray-300">/</span>
+        <a href="<?= baseUrl ?>?lang=HR" class="hover:text-green-600 transition uppercase <?= lang === 'HR' ? 'text-green-600 font-bold underline' : '' ?>">HR</a>
+        <span class="text-gray-300">/</span>
+        <a href="<?= baseUrl ?>?lang=TR" class="hover:text-green-600 transition uppercase <?= lang === 'TR' ? 'text-green-600 font-bold underline' : '' ?>">TR</a>
+        <span class="text-gray-300">/</span>
+        <a href="<?= baseUrl ?>?lang=EL" class="hover:text-green-600 transition uppercase <?= lang === 'EL' ? 'text-green-600 font-bold underline' : '' ?>">EL</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="max-w-5xl mx-auto px-4 py-16 text-center">
+    <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900 leading-tight mb-6" id="heroTitle">
+      Complete <span class="text-green-600">Nutritional Database</span> for Every Food
+    </h1>
+    <p class="text-lg md:text-xl text-gray-600 mb-8 max-w-2xl mx-auto" id="heroSubtitle">
+      Search calories, proteins, carbs, fats, vitamins, and minerals in thousands of foods for optimal health and nutrition.
+    </p>
+
+    <!-- Search Bar Box -->
+    <div id="search" class="max-w-2xl mx-auto bg-white p-3 rounded-2xl shadow-lg border border-gray-100 flex flex-col md:flex-row gap-3">
+      <input type="text" id="searchInput" placeholder="Enter food (e.g. Apple, Oats, Chicken breast)..." class="flex-grow px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-green-500 text-gray-700">
+      <button onclick="handleSearch()" class="bg-green-600 text-white px-6 py-3 rounded-xl hover:bg-green-700 transition font-semibold flex items-center justify-center space-x-2">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <span id="searchBtnText">Search</span>
+      </button>
+    </div>
+    <div id="searchResults" class="mt-6 text-left max-w-2xl mx-auto"></div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="bg-white py-16 border-t border-gray-100">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center text-gray-900 mb-12" id="featuresHeader">Why Choose NutrientsDB?</h2>
+      
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100">
+          <div class="w-12 h-12 bg-green-100 text-green-600 rounded-xl flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-database"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2" id="f1Title">Verified Database</h3>
+          <p class="text-gray-600 text-sm" id="f1Desc">Laboratory-tested nutritional data for raw, cooked, and processed food products.</p>
+        </div>
+
+        <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100">
+          <div class="w-12 h-12 bg-green-100 text-green-600 rounded-xl flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2" id="f2Title">Fast API Access</h3>
+          <p class="text-gray-600 text-sm" id="f2Desc">Seamlessly integrate our rich dataset into your mobile apps, websites, or software.</p>
+        </div>
+
+        <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100">
+          <div class="w-12 h-12 bg-green-100 text-green-600 rounded-xl flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-chart-pie"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2" id="f3Title">Detailed Breakdown</h3>
+          <p class="text-gray-600 text-sm" id="f3Desc">Analyze macronutrients, micronutrients, glycemic index, and allergen data instantly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-16 max-w-4xl mx-auto px-4 text-center">
+    <h2 class="text-3xl font-bold text-gray-900 mb-4" id="contactTitle">Get in Touch</h2>
+    <p class="text-gray-600 mb-8" id="contactSubtitle">Need custom access or support for <strong>NutrientsDB.com</strong>? Send us a message.</p>
+    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 max-w-lg mx-auto">
+      <input type="email" id="contactEmail" placeholder="Your Email Address" class="w-full px-4 py-3 mb-4 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-green-500">
+      <textarea id="contactMessage" placeholder="Your Message" rows="4" class="w-full px-4 py-3 mb-4 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-green-500"></textarea>
+      <button class="w-full bg-green-600 text-white py-3 rounded-xl hover:bg-green-700 transition font-semibold" id="contactBtn">Send Message</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-400 py-8 border-t border-gray-800">
+    <div class="max-w-6xl mx-auto px-4 text-center">
+      <p id="footerText" class="text-sm">&copy; 2026 NutrientsDB.com. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Translation Dictionary -->
+  <script>
+    const currentLang = "<?= lang ?>";
+
+    const translations = {
+      EN: {
+        pageTitle: "NutrientsDB - Complete Nutrition Database",
+        navSearch: "Search", navFeatures: "Features", navApi: "API Docs", navContactBtn: "Contact",
+        heroTitle: "Complete <span class='text-green-600'>Nutritional Database</span> for Every Food",
+        heroSubtitle: "Search calories, proteins, carbs, fats, vitamins, and minerals in thousands of foods for optimal health and nutrition.",
+        searchPlaceholder: "Enter food (e.g. Apple, Oats, Chicken breast)...", searchBtnText: "Search",
+        featuresHeader: "Why Choose NutrientsDB?",
+        f1Title: "Verified Database", f1Desc: "Laboratory-tested nutritional data for raw, cooked, and processed food products.",
+        f2Title: "Fast API Access", f2Desc: "Seamlessly integrate our rich dataset into your mobile apps, websites, or software.",
+        f3Title: "Detailed Breakdown", f3Desc: "Analyze macronutrients, micronutrients, glycemic index, and allergen data instantly.",
+        contactTitle: "Get in Touch", contactSubtitle: "Need custom access or support for <strong>NutrientsDB.com</strong>? Send us a message.",
+        emailPlaceholder: "Your Email Address", msgPlaceholder: "Your Message", contactBtn: "Send Message",
+        footerText: "© 2026 NutrientsDB.com. All rights reserved."
+      },
+      MK: {
+        pageTitle: "NutrientsDB - Комплетна база на хранливи вредности",
+        navSearch: "Пребарај", navFeatures: "Карактеристики", navApi: "API Документација", navContactBtn: "Контакт",
+        heroTitle: "Комплетна <span class='text-green-600'>база на нутритиенти</span> за секоја храна",
+        heroSubtitle: "Пребарувајте калории, протеини, јаглехидрати, масти, витамини и минерали за подобро здравје.",
+        searchPlaceholder: "Внесете храна (пр. Јаболко, Овес, Пилешко)...", searchBtnText: "Пребарај",
+        featuresHeader: "Зашто NutrientsDB?",
+        f1Title: "Точна и проверена база", f1Desc: "Лабораториски потврдени нутритивни информации за сите производи.",
+        f2Title: "Брз API Пристап", f2Desc: "Лесна интеграција со вашата веб-страница, апликација или софтвер.",
+        f3Title: "Детална аналитика", f3Desc: "Приказ на макронутриенти, микронутриенти, гликемиски индекс и алергени.",
+        contactTitle: "Контактирајте нè", contactSubtitle: "Ви треба пристап или поддршка за <strong>NutrientsDB.com</strong>? Испратете порака.",
+        emailPlaceholder: "Вашата е-пошта", msgPlaceholder: "Вашата порака", contactBtn: "Испрати порака",
+        footerText: "© 2026 NutrientsDB.com. Сите права се задржани."
+      },
+      SQ: {
+        pageTitle: "NutrientsDB - Baza e Plotë e Ushqimit",
+        navSearch: "Kërko", navFeatures: "Veçoritë", navApi: "Dokumentacioni API", navContactBtn: "Kontakt",
+        heroTitle: "Baza e plotë e <span class='text-green-600'>vlerave ushqyese</span> për çdo ushqim",
+        heroSubtitle: "Kërkoni kalori, proteina, karbohidrate, yndyrna, vitamina dhe minerale.",
+        searchPlaceholder: "Shkruani ushqimin (p.sh. Mollë, Tërshërë)...", searchBtnText: "Kërko",
+        featuresHeader: "Pse NutrientsDB?",
+        f1Title: "Baza e verifikuar", f1Desc: "Të dhëna ushqyese të testuara në laborator.",
+        f2Title: "Qasje e shpejtë API", f2Desc: "Integrim i lehtë në aplikacionet tuaja ose faqen e uebit.",
+        f3Title: "Analisë e detajuar", f3Desc: "Analizoni makronutrientët, mikronutrientët dhe indeksin glicemik.",
+        contactTitle: "Na Kontaktoni", contactSubtitle: "Keni nevojë për mbështetje për <strong>NutrientsDB.com</strong>?",
+        emailPlaceholder: "Email-i juaj", msgPlaceholder: "Mesazhi juaj", contactBtn: "Dërgo Mesazhin",
+        footerText: "© 2026 NutrientsDB.com. Të gjitha të drejtat e rezervuara."
+      },
+      DE: {
+        pageTitle: "NutrientsDB - Vollständige Nährwertdatenbank",
+        navSearch: "Suche", navFeatures: "Funktionen", navApi: "API-Doku", navContactBtn: "Kontakt",
+        heroTitle: "Vollständige <span class='text-green-600'>Nährwertdatenbank</span> für alle Lebensmittel",
+        heroSubtitle: "Suchen Sie nach Kalorien, Proteinen, Kohlenhydraten, Fetten, Vitaminen und Mineralstoffen.",
+        searchPlaceholder: "Lebensmittel eingeben (z. B. Apfel, Hafer)...", searchBtnText: "Suchen",
+        featuresHeader: "Warum NutrientsDB?",
+        f1Title: "Verifizierte Datenbank", f1Desc: "Laborgeprüfte Nährwertdaten für Roh- und verarbeitete Lebensmittel.",
+        f2Title: "Schneller API-Zugriff", f2Desc: "Nahtlose Integration in Ihre Apps, Websites oder Software.",
+        f3Title: "Detaillierte Analyse", f3Desc: "Analysieren Sie Makronährstoffe, Mikronährstoffe und Glykämischen Index.",
+        contactTitle: "Kontaktieren Sie uns", contactSubtitle: "Benötigen Sie Unterstützung für <strong>NutrientsDB.com</strong>?",
+        emailPlaceholder: "Ihre E-Mail-Adresse", msgPlaceholder: "Ihre Nachricht", contactBtn: "Nachricht senden",
+        footerText: "© 2026 NutrientsDB.com. Alle Rechte vorbehalten."
+      },
+      FR: {
+        pageTitle: "NutrientsDB - Base de Données Nutritionnelle",
+        navSearch: "Recherche", navFeatures: "Fonctionnalités", navApi: "Docs API", navContactBtn: "Contact",
+        heroTitle: "Base de données <span class='text-green-600'>nutritionnelle complète</span>",
+        heroSubtitle: "Recherchez calories, protéines, glucides, lipides, vitamines et minéraux.",
+        searchPlaceholder: "Entrez un aliment (ex. Pomme, Avoine)...", searchBtnText: "Rechercher",
+        featuresHeader: "Pourquoi NutrientsDB?",
+        f1Title: "Base Vérifiée", f1Desc: "Données nutritionnelles testées en laboratoire.",
+        f2Title: "Accès API Rapide", f2Desc: "Intégrez facilement nos données dans vos applications.",
+        f3Title: "Analyse Détaillée", f3Desc: "Analysez les macronutriments, micronutriments et l'indice glycémique.",
+        contactTitle: "Contactez-nous", contactSubtitle: "Besoin d'aide pour <strong>NutrientsDB.com</strong>?",
+        emailPlaceholder: "Votre adresse e-mail", msgPlaceholder: "Votre message", contactBtn: "Envoyer",
+        footerText: "© 2026 NutrientsDB.com. Tous droits réservés."
+      },
+      ES: {
+        pageTitle: "NutrientsDB - Base de Datos Nutricional",
+        navSearch: "Buscar", navFeatures: "Características", navApi: "Docs API", navContactBtn: "Contacto",
+        heroTitle: "Base de datos <span class='text-green-600'>nutricional completa</span>",
+        heroSubtitle: "Busque calorías, proteínas, carbohidratos, grasas, vitaminas y minerales.",
+        searchPlaceholder: "Ingrese alimento (ej. Manzana, Avena)...", searchBtnText: "Buscar",
+        featuresHeader: "¿Por qué elegir NutrientsDB?",
+        f1Title: "Base Verificada", f1Desc: "Datos nutricionales probados en laboratorio.",
+        f2Title: "Acceso Rápido a API", f2Desc: "Integre fácilmente nuestros datos en sus aplicaciones.",
+        f3Title: "Análisis Detallado", f3Desc: "Analice macronutrientes, micronutrientes e índice glucémico.",
+        contactTitle: "Contacto", contactSubtitle: "¿Necesita soporte para <strong>NutrientsDB.com</strong>?",
+        emailPlaceholder: "Su correo electrónico", msgPlaceholder: "Su mensaje", contactBtn: "Enviar Mensaje",
+        footerText: "© 2026 NutrientsDB.com. Todos los derechos reservados."
+      },
+      IT: {
+        pageTitle: "NutrientsDB - Database Nutrizionale Completo",
+        navSearch: "Cerca", navFeatures: "Caratteristiche", navApi: "Docs API", navContactBtn: "Contatto",
+        heroTitle: "Database <span class='text-green-600'>nutrizionale completo</span> per ogni alimento",
+        heroSubtitle: "Cerca calorie, proteine, carboidrati, grassi, vitamine e minerali.",
+        searchPlaceholder: "Inserisci alimento (es. Mela, Avena)...", searchBtnText: "Cerca",
+        featuresHeader: "Perché NutrientsDB?",
+        f1Title: "Database Verificato", f1Desc: "Dati nutrizionali testati in laboratorio.",
+        f2Title: "Accesso API Veloce", f2Desc: "Integra facilmente i dati nelle tue app.",
+        f3Title: "Analisi Dettagliata", f3Desc: "Analizza macronutrienti, micronutrienti e indice glicemico.",
+        contactTitle: "Contattaci", contactSubtitle: "Hai bisogno di supporto per <strong>NutrientsDB.com</strong>?",
+        emailPlaceholder: "La tua email", msgPlaceholder: "Il tuo messaggio", contactBtn: "Invia Messaggio",
+        footerText: "© 2026 NutrientsDB.com. Tutti i diritti riservati."
+      },
+      BG: {
+        pageTitle: "NutrientsDB - Пълна база данни за хранителни стойности",
+        navSearch: "Търсене", navFeatures: "Функции", navApi: "API Документация", navContactBtn: "Контакт",
+        heroTitle: "Пълна <span class='text-green-600'>база данни за хранителни стойности</span>",
+        heroSubtitle: "Търсете калории, протеини, въглехидрати, мазнини, витамини и минерали.",
+        searchPlaceholder: "Въведете храна (напр. Ябълка, Овесени ядки)...", searchBtnText: "Търсене",
+        featuresHeader: "Защо NutrientsDB?",
+        f1Title: "Проверена база данни", f1Desc: "Лабораторно потвърдени хранителни данни.",
+        f2Title: "Бърз API достъп", f2Desc: "Лесна интеграция във вашите приложения.",
+        f3Title: "Подробен анализ", f3Desc: "Анализирайте макронутриенти и гликемичен индекс.",
+        contactTitle: "Свържете се с нас", contactSubtitle: "Нуждаете се от поддръжка за <strong>NutrientsDB.com</strong>?",
+        emailPlaceholder: "Вашият имейл", msgPlaceholder: "Вашето съобщение", contactBtn: "Изпрати",
+        footerText: "© 2026 NutrientsDB.com. Всички права запазени."
+      },
+      SR: {
+        pageTitle: "NutrientsDB - Kompletna baza nutritivnih vrednosti",
+        navSearch: "Pretraži", navFeatures: "Karakteristike", navApi: "API Dok", navContactBtn: "Kontakt",
+        heroTitle: "Kompletna <span class='text-green-600'>baza nutritivnih vrednosti</span> za svaku hranu",
+        heroSubtitle: "Pretražujte kalorije, proteine, ugljene hidrate, masti, vitamine i minerale.",
+        searchPlaceholder: "Unesite hranu (npr. Jabuka, Ovas)...", searchBtnText: "Pretraži",
+        featuresHeader: "Zašto NutrientsDB?",
+        f1Title: "Proverena baza", f1Desc: "Laboratorijski potvrdjeni nutritivni podaci.",
+        f2Title: "Brz API pristup", f2Desc: "Laka integracija sa vašim aplikacijama.",
+        f3Title: "Detaljna analiza", f3Desc: "Prikaz makronutrijenata i glikemijskog indeksa.",
+        contactTitle: "Kontaktirajte nas", contactSubtitle: "Treba vam podrška za <strong>NutrientsDB.com</strong>?",
+        emailPlaceholder: "Vaš e-mail", msgPlaceholder: "Vaša poruka", contactBtn: "Pošalji",
+        footerText: "© 2026 NutrientsDB.com. Sva prava zadržana."
+      },
+      HR: {
+        pageTitle: "NutrientsDB - Baza Nutritivnih Vrijednosti",
+        navSearch: "Pretraži", navFeatures: "Značajke", navApi: "API Dok", navContactBtn: "Kontakt",
+        heroTitle: "Cjelovita <span class='text-green-600'>baza nutritivnih vrijednosti</span>",
+        heroSubtitle: "Pretražujte kalorije, proteine, ugljikohidrate, masti, vitamine i minerale.",
+        searchPlaceholder: "Unesite hranu (npr. Jabuka, Zob)...", searchBtnText: "Pretraži",
+        featuresHeader: "Zašto NutrientsDB?",
+        f1Title: "Provjerena Baza", f1Desc: "Laboratorijski ispitani nutritivni podaci.",
+        f2Title: "Brzi API Pristup", f2Desc: "Jednostavna integracija s vašim aplikacijama.",
+        f3Title: "Detaljna Analiza", f3Desc: "Analizirajte makronutrijente i glikemijski indeks.",
+        contactTitle: "Kontaktirajte Nas", contactSubtitle: "Trebate podršku za <strong>NutrientsDB.com</strong>?",
+        emailPlaceholder: "Vaša e-pošta", msgPlaceholder: "Vaša poruka", contactBtn: "Pošalji",
+        footerText: "© 2026 NutrientsDB.com. Sva prava pridržana."
+      },
+      TR: {
+        pageTitle: "NutrientsDB - Tam Besin Değerleri Veritabanı",
+        navSearch: "Ara", navFeatures: "Özellikler", navApi: "API Dokümantasyonu", navContactBtn: "İletişim",
+        heroTitle: "Her Yiyecek İçin <span class='text-green-600'>Eksiksiz Besin Veritabanı</span>",
+        heroSubtitle: "Kalori, protein, karbonhidrat, yağ, vitamin ve mineralleri arayın.",
+        searchPlaceholder: "Yiyecek girin (örn. Elma, Yulaf)...", searchBtnText: "Ara",
+        featuresHeader: "Neden NutrientsDB?",
+        f1Title: "Doğrulanmış Veritabanı", f1Desc: "Laboratuvarda test edilmiş besin değerleri.",
+        f2Title: "Hızlı API Erişimi", f2Desc: "Uygulamalarınıza ve yazılımlarınıza kolayca entegre edin.",
+        f3Title: "Detaylı Analiz", f3Desc: "Makro ve mikro besin ögelerini anında analiz edin.",
+        contactTitle: "İletişime Geçin", contactSubtitle: "<strong>NutrientsDB.com</strong> için desteğe mi ihtiyacınız var?",
+        emailPlaceholder: "E-posta Adresiniz", msgPlaceholder: "Mesajınız", contactBtn: "Gönder",
+        footerText: "© 2026 NutrientsDB.com. Tüm hakları saklıdır."
+      },
+      EL: {
+        pageTitle: "NutrientsDB - Βάση Δεδομένων Θρεπτικών Συστατικών",
+        navSearch: "Αναζήτηση", navFeatures: "Χαρακτηριστικά", navApi: "API Docs", navContactBtn: "Επικοινωνία",
+        heroTitle: "Πλήρης <span class='text-green-600'>Βάση Θρεπτικών Συστατικών</span>",
+        heroSubtitle: "Αναζητήστε θερμίδες, πρωτεΐνες, υδατάνθρακες, λίπη, βιταμίνες και μέταλλα.",
+        searchPlaceholder: "Εισάγετε τρόφιμο (π.χ. Μήλο, Βρώμη)...", searchBtnText: "Αναζήτηση",
+        featuresHeader: "Γιατί NutrientsDB;",
+        f1Title: "Επαληθευμένη Βάση", f1Desc: "Εργαστηριακά ελεγμένα διατροφικά δεδομένα.",
+        f2Title: "Γρήγορη Πρόσβαση API", f2Desc: "Εύκολη ενσωμάτωση στις εφαρμογές σας.",
+        f3Title: "Λεπτομερής Ανάλυση", f3Desc: "Αναλύστε μακροθρεπτικά συστατικά και γλυκαιμικό δείκτη.",
+        contactTitle: "Επικοινωνήστε μαζί μας", contactSubtitle: "Χρειάζεστε υποστήριξη για το <strong>NutrientsDB.com</strong>;",
+        emailPlaceholder: "Το email σας", msgPlaceholder: "Το μήνυμά σας", contactBtn: "Αποστολή",
+        footerText: "© 2026 NutrientsDB.com. Όλα τα δικαιώματα διατηρούνται."
+      }
+    };
+
+    (function applyTranslations() {
+      const t = translations[currentLang] || translations['EN'];
+
+      document.getElementById('pageTitle').innerText = t.pageTitle;
+      
+      document.getElementById('navSearch').innerText = t.navSearch;
+      document.getElementById('navFeatures').innerText = t.navFeatures;
+      document.getElementById('navApi').innerText = t.navApi;
+      document.getElementById('navContactBtn').innerText = t.navContactBtn;
+      
+      document.getElementById('heroTitle').innerHTML = t.heroTitle;
+      document.getElementById('heroSubtitle').innerText = t.heroSubtitle;
+      document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+      document.getElementById('searchBtnText').innerText = t.searchBtnText;
+      
+      document.getElementById('featuresHeader').innerText = t.featuresHeader;
+      document.getElementById('f1Title').innerText = t.f1Title;
+      document.getElementById('f1Desc').innerText = t.f1Desc;
+      document.getElementById('f2Title').innerText = t.f2Title;
+      document.getElementById('f2Desc').innerText = t.f2Desc;
+      document.getElementById('f3Title').innerText = t.f3Title;
+      document.getElementById('f3Desc').innerText = t.f3Desc;
+      
+      document.getElementById('contactTitle').innerText = t.contactTitle;
+      document.getElementById('contactSubtitle').innerHTML = t.contactSubtitle;
+      document.getElementById('contactEmail').placeholder = t.emailPlaceholder;
+      document.getElementById('contactMessage').placeholder = t.msgPlaceholder;
+      document.getElementById('contactBtn').innerText = t.contactBtn;
+      
+      document.getElementById('footerText').innerText = t.footerText;
+    })();
+
+    function handleSearch() {
+      const query = document.getElementById('searchInput').value;
+      const resultsDiv = document.getElementById('searchResults');
+      
+      if (!query.trim()) {
+        resultsDiv.innerHTML = `<p class="text-red-500 text-center">Enter a search term.</p>`;
+        return;
+      }
+      
+      resultsDiv.innerHTML = `
+        <div class="p-4 bg-white rounded-xl shadow border border-gray-100">
+          <p class="text-gray-600">Searching for: <strong>${query}</strong>...</p>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
